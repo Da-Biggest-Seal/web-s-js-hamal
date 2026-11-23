@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
 const app = express();
 
 //views
@@ -11,6 +12,18 @@ app.use(express.static(path.join(__dirname, '..', '..', 'www')));
 
 //data z formularu
 app.use(express.urlencoded({ extended: false }));
+
+//session (prihlaseni uzivatele)
+if (!process.env.SESSION_SECRET) {
+	throw new Error('Chybí SESSION_SECRET v souboru .env');
+}
+app.use(session({
+	secret: process.env.SESSION_SECRET,
+	resave: false,
+	saveUninitialized: false,
+	cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 24 * 7 }
+}));
+app.use(require('../controllers/uzivatelController').nactiPrihlaseneho);
 
 app.use(require('../routes/defaultRouter'));
 

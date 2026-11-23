@@ -7,5 +7,11 @@
         <a href="/menu"<%- active === 'menu' ? ' class="active"' : '' %>>Naše menu</a>
         <a href="/kontakty"<%- active === 'kontakty' ? ' class="active"' : '' %>>Kontakty</a>
         <a href="/recenze"<%- active === 'recenze' ? ' class="active"' : '' %>>Recenze</a>
+        <% if (locals.uzivatel) { %>
+            <a href="/ucet"<%- active === 'ucet' ? ' class="active"' : '' %>>Účet (<%= locals.uzivatel.jmeno %>)</a>
+        <% } else { %>
+            <a href="/prihlaseni"<%- active === 'prihlaseni' ? ' class="active"' : '' %>>Přihlášení</a>
+            <a href="/registrace"<%- active === 'registrace' ? ' class="active"' : '' %>>Registrace</a>
+        <% } %>
     </nav>
 </header>

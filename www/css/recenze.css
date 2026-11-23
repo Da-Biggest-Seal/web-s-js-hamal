@@ -108,3 +108,8 @@ button.smazat:hover {
     white-space: pre-wrap;
     line-height: 1.5;
 }
+
+.autor {
+    color: black;
+    margin-right: 6px;
+}

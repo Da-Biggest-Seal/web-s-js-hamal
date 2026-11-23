@@ -6,6 +6,9 @@
 
     <section>
         <h2>Napište recenzi</h2>
+        <% if (!uzivatel) { %>
+            <p>Pro napsání recenze se musíte <a href="/prihlaseni">přihlásit</a> nebo <a href="/registrace">zaregistrovat</a>.</p>
+        <% } else { %>
         <% if (chyba) { %>
             <p class="chyba"><%= chyba %></p>
         <% } %>
@@ -18,6 +21,7 @@
 
             <button type="submit">Odeslat</button>
         </form>
+        <% } %>
     </section>
 
     <section>
@@ -28,10 +32,12 @@
             <ul class="seznam">
                 <% recenze.slice().reverse().forEach(r => { %>
                     <li>
-                        <a href="/recenze/<%= r.id %>"><%= r.nadpis %></a>
+                        <a href="/recenze/<%= r.id %>"><strong class="autor"><%= r.autor ? r.autor.jmeno : "Anonym" %></strong> <%= r.nadpis %></a>
+                        <% if (jeAutor(uzivatel, r)) { %>
                         <form action="/recenze/<%= r.id %>/smazat" method="post" onsubmit="return confirm('Opravdu smazat tuto recenzi?')">
                             <button type="submit" class="smazat">Smazat</button>
                         </form>
+                        <% } %>
                     </li>
                 <% }) %>
             </ul>

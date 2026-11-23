@@ -17,21 +17,24 @@ function ulozRecenze(recenze) {
 
 // seznam recenzi (jen nadpisy) + formular
 exports.recenze = (req, res) => {
-	res.render('recenze', { recenze: nactiRecenze(), chyba: null });
+	res.render('recenze', { recenze: nactiRecenze(), chyba: null, jeAutor });
 };
 
-// ulozeni nove recenze z formulare
+// ulozeni nove recenze z formulare (jen prihlaseny uzivatel)
 exports.pridatRecenzi = (req, res) => {
+	if (!req.session.uzivatel) return res.redirect("/prihlaseni");
+
 	const nadpis = (req.body.nadpis || '').trim();
 	const popis = (req.body.popis || '').trim();
 	const recenze = nactiRecenze();
 
 	if (!nadpis || !popis) {
-		return res.status(400).render('recenze', { recenze, chyba: 'Vyplňte nadpis i popis.' });
+		return res.status(400).render('recenze', { recenze, chyba: 'Vyplňte nadpis i popis.', jeAutor });
 	}
 
 	const id = recenze.reduce((max, r) => Math.max(max, r.id), 0) + 1;
-	recenze.push({ id, nadpis, popis, datum: new Date().toISOString() });
+	const autor = { id: req.session.uzivatel.id, jmeno: req.session.uzivatel.jmeno };
+	recenze.push({ id, autor, nadpis, popis, datum: new Date().toISOString() });
 	ulozRecenze(recenze);
 	res.redirect('/recenze');
 };
@@ -40,14 +43,24 @@ exports.pridatRecenzi = (req, res) => {
 exports.detailRecenze = (req, res, next) => {
 	const recenze = nactiRecenze().find(r => r.id === Number(req.params.id));
 	if (!recenze) return next();
-	res.render('recenze-detail', { recenze });
+	res.render('recenze-detail', { recenze, jeAutor });
 };
 
-// smazani recenze
+// muze uzivatel smazat recenzi? (jen jeji autor)
+function jeAutor(uzivatel, recenze) {
+	return Boolean(uzivatel && recenze.autor && recenze.autor.id === uzivatel.id);
+}
+exports.jeAutor = jeAutor;
+
+// smazani recenze - jen autor
 exports.smazatRecenzi = (req, res, next) => {
 	const recenze = nactiRecenze();
-	const zbyle = recenze.filter(r => r.id !== Number(req.params.id));
-	if (zbyle.length === recenze.length) return next();
-	ulozRecenze(zbyle);
+	const mazana = recenze.find(r => r.id === Number(req.params.id));
+	if (!mazana) return next();
+	if (!req.session.uzivatel) return res.redirect("/prihlaseni");
+	if (!jeAutor(req.session.uzivatel, mazana)) {
+		return res.status(403).send("Smazat recenzi může jen její autor.");
+	}
+	ulozRecenze(recenze.filter(r => r.id !== mazana.id));
 	res.redirect('/recenze');
 };

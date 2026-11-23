@@ -1,0 +1,21 @@
+<%- include("partials/head", { title: "Přihlášení", css: "recenze" }) %>
+<%- include("partials/header", { active: "prihlaseni" }) %>
+
+<main>
+    <h1>Přihlášení</h1>
+    <% if (chyba) { %>
+        <p class="chyba"><%= chyba %></p>
+    <% } %>
+    <form action="/prihlaseni" method="post">
+        <label for="jmeno">Uživatelské jméno</label>
+        <input type="text" id="jmeno" name="jmeno" value="<%= jmeno %>" required autocomplete="username">
+
+        <label for="heslo">Heslo</label>
+        <input type="password" id="heslo" name="heslo" required autocomplete="current-password">
+
+        <button type="submit">Přihlásit</button>
+    </form>
+    <p>Nemáte účet? <a href="/registrace">Zaregistrujte se</a>.</p>
+</main>
+
+<%- include("partials/footer") %>

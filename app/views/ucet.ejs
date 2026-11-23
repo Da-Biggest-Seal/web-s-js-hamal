@@ -1,0 +1,26 @@
+<%- include("partials/head", { title: "Můj účet", css: "recenze" }) %>
+<%- include("partials/header", { active: "ucet" }) %>
+
+<main>
+    <h1>Můj účet</h1>
+    <p>Přihlášen jako <strong><%= uzivatel.jmeno %></strong>.</p>
+
+    <form action="/odhlaseni" method="post">
+        <button type="submit">Odhlásit se</button>
+    </form>
+
+    <section>
+        <h2>Zrušit účet</h2>
+        <p>Zrušení účtu je nevratné. Pro potvrzení zadejte své heslo.</p>
+        <% if (chyba) { %>
+            <p class="chyba"><%= chyba %></p>
+        <% } %>
+        <form action="/ucet/zrusit" method="post" onsubmit="return confirm('Opravdu zrušit účet?')">
+            <label for="heslo">Heslo</label>
+            <input type="password" id="heslo" name="heslo" required autocomplete="current-password">
+            <button type="submit" class="smazat">Zrušit účet</button>
+        </form>
+    </section>
+</main>
+
+<%- include("partials/footer") %>
