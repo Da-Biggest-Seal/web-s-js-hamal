@@ -1,12 +1,16 @@
 [
   {
     "id": 1,
-    "autor": {
-      "id": 1,
-      "jmeno": "sasa"
-    },
+    "autorId": 1,
     "nadpis": "Fajne",
     "popis": "asasfdsffdggfdh",
     "datum": "2026-11-23T10:08:46.964Z"
+  },
+  {
+    "id": 2,
+    "autorId": "5f68cff5-28f0-43f3-99d0-9121ced6076b",
+    "nadpis": "fdijisdfdj",
+    "popis": "akoasdas§ůldaůlůlkdasgdlkůlafůlasfmwpodsm,em",
+    "datum": "2026-11-26T09:56:33.254Z"
   }
 ]

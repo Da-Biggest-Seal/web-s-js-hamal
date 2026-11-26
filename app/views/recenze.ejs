@@ -32,7 +32,7 @@
             <ul class="seznam">
                 <% recenze.slice().reverse().forEach(r => { %>
                     <li>
-                        <a href="/recenze/<%= r.id %>"><strong class="autor"><%= r.autor ? r.autor.jmeno : "Anonym" %></strong> <%= r.nadpis %></a>
+                        <a href="/recenze/<%= r.id %>"><strong class="autor"><%= r.autorJmeno %></strong> <%= r.nadpis %></a>
                         <% if (jeAutor(uzivatel, r)) { %>
                         <form action="/recenze/<%= r.id %>/smazat" method="post" onsubmit="return confirm('Opravdu smazat tuto recenzi?')">
                             <button type="submit" class="smazat">Smazat</button>

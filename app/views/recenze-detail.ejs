@@ -3,7 +3,7 @@
 
 <main>
     <a href="/recenze">&larr; Zpět na recenze</a>
-    <h1><strong class="autor"><%= recenze.autor ? recenze.autor.jmeno : "Anonym" %>:</strong> <%= recenze.nadpis %></h1>
+    <h1><strong class="autor"><%= recenze.autorJmeno %>:</strong> <%= recenze.nadpis %></h1>
     <p class="datum"><%= new Date(recenze.datum).toLocaleDateString('cs-CZ') %></p>
     <p class="popis"><%= recenze.popis %></p>
     <% if (jeAutor(uzivatel, recenze)) { %>

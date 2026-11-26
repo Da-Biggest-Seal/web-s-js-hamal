@@ -12,6 +12,8 @@ function nactiUzivatele() {
 	}
 }
 
+exports.nactiUzivatele = nactiUzivatele;
+
 function ulozUzivatele(uzivatele) {
 	fs.writeFileSync(uzivateleSoubor, JSON.stringify(uzivatele, null, 2));
 }

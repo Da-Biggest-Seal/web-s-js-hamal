@@ -1,6 +1,7 @@
 // recenze ulozene v JSON souboru
 const fs = require('fs');
 const path = require('path');
+const { nactiUzivatele } = require('./uzivatelController');
 const recenzeSoubor = path.join(__dirname, '..', 'data', 'recenze.json');
 
 function nactiRecenze() {
@@ -15,9 +16,18 @@ function ulozRecenze(recenze) {
 	fs.writeFileSync(recenzeSoubor, JSON.stringify(recenze, null, 2));
 }
 
+// k recenzim doplni jmeno autora z uzivatele.json (recenze uklada jen autorId)
+function pridejJmenaAutoru(recenze) {
+	const jmena = new Map(nactiUzivatele().map(u => [u.id, u.jmeno]));
+	return recenze.map(r => ({
+		...r,
+		autorJmeno: r.autorId == null ? 'Anonym' : (jmena.get(r.autorId) || 'Smazaný uživatel')
+	}));
+}
+
 // seznam recenzi (jen nadpisy) + formular
 exports.recenze = (req, res) => {
-	res.render('recenze', { recenze: nactiRecenze(), chyba: null, jeAutor });
+	res.render('recenze', { recenze: pridejJmenaAutoru(nactiRecenze()), chyba: null, jeAutor });
 };
 
 // ulozeni nove recenze z formulare (jen prihlaseny uzivatel)
@@ -29,26 +39,27 @@ exports.pridatRecenzi = (req, res) => {
 	const recenze = nactiRecenze();
 
 	if (!nadpis || !popis) {
-		return res.status(400).render('recenze', { recenze, chyba: 'Vyplňte nadpis i popis.', jeAutor });
+		return res.status(400).render('recenze', { recenze: pridejJmenaAutoru(recenze), chyba: 'Vyplňte nadpis i popis.', jeAutor });
 	}
 
 	const id = recenze.reduce((max, r) => Math.max(max, r.id), 0) + 1;
-	const autor = { id: req.session.uzivatel.id, jmeno: req.session.uzivatel.jmeno };
-	recenze.push({ id, autor, nadpis, popis, datum: new Date().toISOString() });
+	const autorId = req.session.uzivatel.id;
+	recenze.push({ id, autorId, nadpis, popis, datum: new Date().toISOString() });
 	ulozRecenze(recenze);
 	res.redirect('/recenze');
 };
 
 // detail jedne recenze
 exports.detailRecenze = (req, res, next) => {
-	const recenze = nactiRecenze().find(r => r.id === Number(req.params.id));
-	if (!recenze) return next();
+	const nalezena = nactiRecenze().find(r => r.id === Number(req.params.id));
+	if (!nalezena) return next();
+	const [recenze] = pridejJmenaAutoru([nalezena]);
 	res.render('recenze-detail', { recenze, jeAutor });
 };
 
 // muze uzivatel smazat recenzi? (jen jeji autor)
 function jeAutor(uzivatel, recenze) {
-	return Boolean(uzivatel && recenze.autor && recenze.autor.id === uzivatel.id);
+	return Boolean(uzivatel && recenze.autorId != null && recenze.autorId === uzivatel.id);
 }
 exports.jeAutor = jeAutor;
 
