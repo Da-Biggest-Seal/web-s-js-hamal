@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkultátor</title>
+    <link rel="stylesheet" href="css/css.css">
+</head>
+<body>
+    <script src="js/js.js"></script>
+
+    <div class="output">
+        <p id="display">0</p>
+    </div>
+
+    <div class="input">
+        <button onclick="addValue('%')">%</button>
+        <button onclick="clear()">CE</button>
+        <button onclick="clear()">C</button>
+        <button onclick="removeLast()">DEL</button>
+
+        <button onclick="oneOverX()">1/x</button>
+        <button onclick="square()">x^2</button>
+        <button onclick="root()">sqrt(x)</button>
+        <button onclick="addValue('/')">/</button>
+
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button onclick="addValue('*')">*</button>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button onclick="addValue('-')">-</button>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button onclick="addValue('+')">+</button>
+
+        <button onclick="addValue('negative')">-</button>
+        <button onclick="addValue('0')">0</button>
+        <button onclick="addValue('.')">,</button>
+        <button onclick="addValue('=')">=</button>
+    </div>
+</body>
+</html>

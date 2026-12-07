@@ -1,0 +1,19 @@
+.input {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.input button {
+    height: 48px;
+    width: 48px;
+    margin: 4px;
+}
+
+.output {
+    display: grid;
+    grid-template-columns: 1fr;
+    height: 128px;
+
+    font-size: 48px;
+    text-align: right;
+}
