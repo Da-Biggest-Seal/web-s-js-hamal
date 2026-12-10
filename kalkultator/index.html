@@ -9,14 +9,12 @@
 <body>
     <script src="js/js.js"></script>
 
-    <div class="output">
-        <p id="display">0</p>
-    </div>
-
     <div class="input">
-        <button onclick="addValue('%')">%</button>
-        <button onclick="clear()">CE</button>
-        <button onclick="clear()">C</button>
+        <p id="display" class="screen">0</p>
+
+        <button onclick="percent('%')">%</button>
+        <button onclick="clearAll()">CE</button>
+        <button onclick="clearAll()">C</button>
         <button onclick="removeLast()">DEL</button>
 
         <button onclick="oneOverX()">1/x</button>
@@ -39,7 +37,7 @@
         <button onclick="addValue('3')">3</button>
         <button onclick="addValue('+')">+</button>
 
-        <button onclick="addValue('negative')">-</button>
+        <button onclick="addValue('negative')">-x</button>
         <button onclick="addValue('0')">0</button>
         <button onclick="addValue('.')">,</button>
         <button onclick="addValue('=')">=</button>
