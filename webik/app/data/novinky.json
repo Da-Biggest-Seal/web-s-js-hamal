@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "nadpis": "Vítejte v novinkách",
+    "text": "Přihlaste se k odběru a o každé nové zprávě z naší restaurace se dozvíte hned.",
+    "autor": "Restaurace",
+    "datum": "2026-12-10T08:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "nadpis": "adasd",
+    "text": "aadaaasdfgaasfa",
+    "autor": "sasasa",
+    "datum": "2026-12-10T11:01:44.510Z"
+  },
+  {
+    "id": 3,
+    "nadpis": "Mňam Mňam",
+    "text": "Je to fresh\nmám to rád",
+    "autor": "sasasa",
+    "datum": "2026-12-10T11:08:09.847Z"
+  }
+]

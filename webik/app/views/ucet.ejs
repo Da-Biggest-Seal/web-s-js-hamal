@@ -3,12 +3,18 @@
 
 <main>
     <h1>Můj účet</h1>
-    <p>Přihlášen jako <strong><%= uzivatel.jmeno %></strong>.</p>
+    <p>Přihlášen jako <strong><%= uzivatel.jmeno %></strong> <span class="role role-<%= uzivatel.role %>"><%= NAZVY_ROLI[uzivatel.role] %></span></p>
 
     <form action="/odhlaseni" method="post">
         <button type="submit">Odhlásit se</button>
     </form>
 
+    <% if (uzivatel.role === 'majitel') { %>
+    <section>
+        <h2>Zrušit účet</h2>
+        <p>Účet majitele nelze zrušit.</p>
+    </section>
+    <% } else { %>
     <section>
         <h2>Zrušit účet</h2>
         <p>Zrušení účtu je nevratné. Pro potvrzení zadejte své heslo.</p>
@@ -21,6 +27,7 @@
             <button type="submit" class="smazat">Zrušit účet</button>
         </form>
     </section>
+    <% } %>
 </main>
 
 <%- include("partials/footer") %>

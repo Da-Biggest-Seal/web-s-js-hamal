@@ -1,0 +1,33 @@
+<%- include("partials/head", { title: "Moje jídla", css: "recenze" }) %>
+<%- include("partials/header", { active: "hodnoceni" }) %>
+
+<main>
+    <h1>Moje hodnocení jídel</h1>
+    <p>Soukromý seznam – vidíte ho jen vy. Zapište si, co vám na jídle chutná a co ne.</p>
+
+    <section>
+        <h2>Přidat jídlo</h2>
+        <p class="chyba" id="hodnoceni-chyba" hidden></p>
+        <form id="hodnoceni-form">
+            <label for="jidlo">Jídlo</label>
+            <input type="text" id="jidlo" name="jidlo" list="jidla" maxlength="500" required placeholder="Vyberte nebo napište">
+            <datalist id="jidla">
+                <% jidla.forEach(j => { %><option value="<%= j %>"><% }) %>
+            </datalist>
+            <label for="libi">👍 Co mi chutná</label>
+            <textarea id="libi" name="libi" rows="2" maxlength="500"></textarea>
+            <label for="nelibi">👎 Co mi nechutná</label>
+            <textarea id="nelibi" name="nelibi" rows="2" maxlength="500"></textarea>
+            <button type="submit">Přidat</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Můj seznam</h2>
+        <p id="hodnoceni-prazdne">Načítám…</p>
+        <ul class="hodnoceni" id="hodnoceni-seznam"></ul>
+    </section>
+</main>
+
+<script src="/js/hodnoceni.js"></script>
+<%- include("partials/footer") %>

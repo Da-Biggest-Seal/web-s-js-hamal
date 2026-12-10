@@ -1,0 +1,50 @@
+<%- include("partials/head", { title: "Novinky", css: "recenze" }) %>
+<%- include("partials/header", { active: "novinky" }) %>
+
+<main>
+    <h1>Novinky</h1>
+
+    <section class="odber">
+        <div id="odber-aktivni"<%- odber ? '' : ' hidden' %>>
+            <p>Novinky odebíráte na e-mail <strong id="odber-email"><%= email || '' %></strong> – o každé nové zprávě vám dáme vědět.</p>
+            <button type="button" id="odber-zrusit" class="smazat">Zrušit odběr</button>
+        </div>
+        <form id="odber-form"<%- odber ? ' hidden' : '' %>>
+            <label for="odber-input">Odebírat novinky – zadejte svůj e-mail</label>
+            <p class="chyba" id="odber-chyba" hidden></p>
+            <input type="email" id="odber-input" name="email" maxlength="254" required autocomplete="email" placeholder="jmeno@example.cz">
+            <button type="submit">Odebírat novinky</button>
+        </form>
+    </section>
+
+    <% if (muzePsat) { %>
+    <section>
+        <h2>Přidat novinku</h2>
+        <p class="chyba" id="novinka-chyba" hidden></p>
+        <form id="novinka-form">
+            <label for="novinka-nadpis">Nadpis</label>
+            <input type="text" id="novinka-nadpis" name="nadpis" maxlength="100" required>
+            <label for="novinka-text">Text</label>
+            <textarea id="novinka-text" name="text" rows="4" maxlength="1000" required></textarea>
+            <button type="submit">Zveřejnit</button>
+        </form>
+    </section>
+    <% } %>
+
+    <section>
+        <h2>Všechny novinky</h2>
+        <p id="novinky-prazdne"<%- novinky.length ? ' hidden' : '' %>>Zatím tu nejsou žádné novinky.</p>
+        <ul class="novinky" id="novinky-seznam">
+            <% novinky.forEach(n => { %>
+                <li>
+                    <h3><%= n.nadpis %></h3>
+                    <p class="datum"><%= n.autor %> · <%= new Date(n.datum).toLocaleString('cs-CZ') %></p>
+                    <p class="popis"><%= n.text %></p>
+                </li>
+            <% }) %>
+        </ul>
+    </section>
+</main>
+
+<script src="/js/novinky.js"></script>
+<%- include("partials/footer") %>

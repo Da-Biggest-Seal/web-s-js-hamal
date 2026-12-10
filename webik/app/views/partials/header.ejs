@@ -1,13 +1,18 @@
 <header>
     <a href="/">
-        <img src="/obrazky/restaurace_logo.png" alt="Logo restaurace" height="85">
+        <img src="/obrazky/restaurace_logo.png" alt="Logo restaurace" height="70">
     </a>
     <nav>
         <a href="/"<%- active === 'index' ? ' class="active"' : '' %>>Domů</a>
         <a href="/menu"<%- active === 'menu' ? ' class="active"' : '' %>>Naše menu</a>
         <a href="/kontakty"<%- active === 'kontakty' ? ' class="active"' : '' %>>Kontakty</a>
         <a href="/recenze"<%- active === 'recenze' ? ' class="active"' : '' %>>Recenze</a>
+        <a href="/novinky"<%- active === 'novinky' ? ' class="active"' : '' %>>Novinky</a>
         <% if (locals.uzivatel) { %>
+            <a href="/hodnoceni"<%- active === 'hodnoceni' ? ' class="active"' : '' %>>Moje jídla</a>
+            <% if (locals.uzivatel.role === 'majitel') { %>
+            <a href="/sprava"<%- active === 'sprava' ? ' class="active"' : '' %>>Správa</a>
+            <% } %>
             <a href="/ucet"<%- active === 'ucet' ? ' class="active"' : '' %>>Účet (<%= locals.uzivatel.jmeno %>)</a>
         <% } else { %>
             <a href="/prihlaseni"<%- active === 'prihlaseni' ? ' class="active"' : '' %>>Přihlášení</a>

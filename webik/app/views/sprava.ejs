@@ -1,0 +1,31 @@
+<%- include("partials/head", { title: "Správa uživatelů", css: "recenze" }) %>
+<%- include("partials/header", { active: "sprava" }) %>
+
+<main>
+    <h1>Správa uživatelů</h1>
+    <p>Zaměstnanci mohou psát novinky. Účet majitele nelze změnit ani zrušit.</p>
+
+    <section>
+        <h2>Uživatelé</h2>
+        <ul class="seznam uzivatele">
+            <% uzivatele.forEach(u => { %>
+                <li>
+                    <span class="jmeno"><strong><%= u.jmeno %></strong> <span class="role role-<%= u.role %>"><%= NAZVY_ROLI[u.role] %></span></span>
+                    <% if (u.role === 'uzivatel') { %>
+                    <form action="/sprava/<%= u.id %>/role" method="post">
+                        <input type="hidden" name="role" value="zamestnanec">
+                        <button type="submit">Přidat mezi zaměstnance</button>
+                    </form>
+                    <% } else if (u.role === 'zamestnanec') { %>
+                    <form action="/sprava/<%= u.id %>/role" method="post">
+                        <input type="hidden" name="role" value="uzivatel">
+                        <button type="submit" class="smazat">Odebrat ze zaměstnanců</button>
+                    </form>
+                    <% } %>
+                </li>
+            <% }) %>
+        </ul>
+    </section>
+</main>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,170 @@
+/* notifikace na obrazovce (vsechny stranky) */
+#notifikace {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(340px, calc(100vw - 32px));
+    z-index: 1000;
+}
+
+.notifikace {
+    display: block;
+    padding: 14px 18px;
+    background: white;
+    color: var(--text, #222);
+    border-left: 5px solid var(--cervena, #8b0000);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    animation: notifikace-prijezd 0.3s ease-out;
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+a.notifikace:hover {
+    color: var(--text, #222);
+    background: var(--cervena-svetla, #f6eeee);
+}
+
+.notifikace strong {
+    color: var(--cervena, #8b0000);
+}
+
+.notifikace p {
+    margin: 4px 0 0;
+    color: var(--tlumeny, #666);
+    overflow-wrap: anywhere;
+}
+
+.notifikace.skryt {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+@keyframes notifikace-prijezd {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* novinky - box s odberem */
+main > section.odber {
+    background: var(--cervena-svetla);
+    border-color: #e8caca;
+}
+
+.odber p {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+#odber-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 10px;
+    align-items: center;
+}
+
+#odber-form label,
+#odber-form .chyba {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+@media (max-width: 500px) {
+    #odber-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* seznam novinek a hodnoceni */
+.novinky, .hodnoceni {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.novinky li, .hodnoceni li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--okraj);
+}
+
+.novinky li:first-child, .hodnoceni li:first-child {
+    padding-top: 4px;
+}
+
+.novinky li:last-child, .hodnoceni li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.novinky h3 {
+    margin: 0 0 2px;
+    font-size: 1.2rem;
+}
+
+.novinky .datum {
+    margin: 0 0 6px;
+    font-size: 0.9em;
+}
+
+.novinky .popis {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+/* moje hodnoceni jidel */
+.hodnoceni .hlava {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hodnoceni .jidlo {
+    flex: 1;
+    font-size: 1.1rem;
+}
+
+.hodnoceni .libi, .hodnoceni .nelibi {
+    margin: 8px 0 0 28px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+}
+
+.hodnoceni .libi {
+    background: #eef6ee;
+}
+
+.hodnoceni .nelibi {
+    background: var(--cervena-svetla);
+}
+
+.hodnoceni .libi::before { content: "👍 "; }
+.hodnoceni .nelibi::before { content: "👎 "; }
+
+.hodnoceni li.ochutnano .jidlo {
+    text-decoration: line-through;
+    color: var(--tlumeny);
+}
+
+.hodnoceni li.ochutnano .libi,
+.hodnoceni li.ochutnano .nelibi {
+    opacity: 0.7;
+}
+
+.hodnoceni .tlacitka {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 500px) {
+    .hodnoceni .hlava {
+        flex-wrap: wrap;
+    }
+
+    .hodnoceni .libi, .hodnoceni .nelibi {
+        margin-left: 0;
+    }
+}

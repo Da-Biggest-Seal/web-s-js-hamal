@@ -13,6 +13,9 @@ app.use(express.static(path.join(__dirname, '..', '..', 'www')));
 //data z formularu
 app.use(express.urlencoded({ extended: false }));
 
+//JSON data z AJAX pozadavku (fetch)
+app.use(express.json());
+
 //session (prihlaseni uzivatele)
 if (!process.env.SESSION_SECRET) {
 	throw new Error('Chybí SESSION_SECRET v souboru .env');

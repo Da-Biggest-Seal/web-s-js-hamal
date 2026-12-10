@@ -1,83 +1,25 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
+/* recenze, prihlaseni, registrace, ucet */
+main > form:has(input),
+main > .chyba {
+    max-width: 480px;
 }
 
-header, footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 40px;
-    background-color: #8b0000;
+main > form:has(input) {
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--okraj);
+    border-radius: var(--zaobleni);
+    box-shadow: var(--stin);
 }
 
-footer, footer a {
-    color: white;
-}
-
-nav a {
-    color: white;
-    margin-left: 20px;
-    text-decoration: none;
-}
-
-nav a:hover,
-nav a.active {
-    text-decoration: underline;
-    color: black;
-    transition: 0.3s ease-in-out;
-}
-
-main {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 20px 16px 40px;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-input, textarea {
-    padding: 8px;
-    border: 1px solid #ccc;
-    font: inherit;
-}
-
-button {
-    align-self: flex-start;
-    padding: 8px 20px;
-    border: none;
-    background-color: #8b0000;
-    color: white;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #5c0000;
-}
-
-button.smazat {
-    padding: 4px 12px;
-    background-color: transparent;
-    border: 1px solid #8b0000;
-    color: #8b0000;
-}
-
-button.smazat:hover {
-    background-color: #8b0000;
-    color: white;
-}
-
-.chyba {
-    color: #8b0000;
-    font-weight: bold;
+main > form:has(input) + p,
+main > .chyba {
+    margin-bottom: 16px;
 }
 
 .seznam {
     list-style: none;
+    margin: 0;
     padding: 0;
 }
 
@@ -86,13 +28,16 @@ button.smazat:hover {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--okraj);
+}
+
+.seznam li:last-child {
+    border-bottom: none;
 }
 
 .seznam a {
     flex: 1;
-    padding: 10px 0;
-    color: #8b0000;
+    padding: 12px 0;
     text-decoration: none;
 }
 
@@ -100,16 +45,45 @@ button.smazat:hover {
     text-decoration: underline;
 }
 
-.datum {
-    color: #666;
-}
-
 .popis {
     white-space: pre-wrap;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .autor {
     color: black;
     margin-right: 6px;
+}
+
+/* role uzivatelu */
+.role {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    vertical-align: middle;
+    background: #eee;
+    color: var(--tlumeny);
+}
+
+.role-majitel {
+    background: var(--cervena);
+    color: white;
+}
+
+.role-zamestnanec {
+    background: var(--cervena-svetla);
+    color: var(--cervena);
+}
+
+/* sprava uzivatelu */
+.uzivatele li {
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+
+.uzivatele .jmeno {
+    flex: 1;
 }

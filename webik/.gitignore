@@ -144,3 +144,7 @@ vite.config.ts.timestamp-*
 
 # uzivatele (hashe hesel) - necommitovat
 app/data/uzivatele.json
+
+# osobni data uzivatelu - necommitovat
+app/data/hodnoceni.json
+app/data/odbery.json

@@ -1,29 +1,17 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
+/* stranka kontakty */
+.hero {
+    background-image: linear-gradient(to top, rgba(92, 0, 0, 0.85), rgba(0, 0, 0, 0.1)), url("/obrazky/res_1.webp");
 }
 
-header, footer {
+.oteviraci-doba p {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 10px 40px;
-    background-color: #8b0000;
+    max-width: 360px;
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--okraj);
 }
 
-nav a {
-    color: white;
-    margin-left: 20px;
-    text-decoration: none;
-}
-
-nav a:hover,
-nav a.active {
-    text-decoration: underline;
-    color: black;
-    transition: 0.3s ease-in-out;
-}
-
-section {
-    margin-bottom: 30px;
+.oteviraci-doba p:last-child {
+    border-bottom: none;
 }

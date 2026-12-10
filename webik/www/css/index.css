@@ -1,31 +1,32 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
+/* domovska stranka */
+.hero {
+    min-height: 340px;
+    background-image: linear-gradient(to top, rgba(92, 0, 0, 0.85), rgba(0, 0, 0, 0.1)), url("/obrazky/res_2.jpg");
 }
 
-header, footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 40px;
-    background-color: #8b0000;
+main > img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--zaobleni);
+    box-shadow: var(--stin);
 }
 
-nav a {
-    color: white;
-    margin-left: 20px;
-    text-decoration: none;
+main ul {
+    padding-left: 0;
+    list-style: none;
 }
 
-nav a:hover,
-nav a.active {
-    text-decoration: underline;
-    color: black;
-    transition: 0.3s ease-in-out;
+main ul li {
+    position: relative;
+    padding: 6px 0 6px 28px;
 }
 
-main {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+main ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--cervena);
+    font-weight: bold;
 }
